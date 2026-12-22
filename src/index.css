@@ -1,45 +1,76 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-rozvi-cream: #faf6f0;
+  --color-rozvi-parchment: #f3eadf;
+  --color-rozvi-wheat: #f5c518;
+  --color-rozvi-amber: #d97706;
+  --color-rozvi-terracotta: #b45309;
+  --color-rozvi-espresso: #23170f;
+  --color-rozvi-cocoa: #5c4332;
+}
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  --primary-gold: #f5c518;
+  --primary-orange: #d97706;
+  --dark-bg: #1c130d;
+  --warm-bg: #faf6f0;
+  --surface-bg: #ffffff;
+  --text-dark: #23170f;
+  --text-muted: #6b5646;
+
+  font-family: var(--font-sans);
+  line-height: 1.6;
   font-weight: 400;
+  color: var(--text-dark);
+  background-color: var(--warm-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   width: 100%;
   min-height: 100vh;
+  background-color: var(--warm-bg);
+  color: var(--text-dark);
+  overflow-x: hidden;
 }
 
 #root {
   width: 100%;
   min-width: 320px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
 }
