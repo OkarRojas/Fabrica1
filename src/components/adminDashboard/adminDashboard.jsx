@@ -197,21 +197,21 @@ const AdminDashboard = () => {
             {/* Tarjetas de Resumen */}
             <div className="stats-grid">
                 <div className="stat-card">
-                    <DollarSign size={30} color="#27ae60" />
+                    <DollarSign size={30} color="#D98A1C" />
                     <div>
                         <p>Ingresos Totales</p>
                         <h3>${Number(stats.ingresos_totales || 0).toLocaleString()}</h3>
                     </div>
                 </div>
                 <div className="stat-card">
-                    <ShoppingBag size={30} color="#e67e22" />
+                    <ShoppingBag size={30} color="#F2B84B" />
                     <div>
                         <p>Total Pedidos</p>
                         <h3>{stats.total_pedidos}</h3>
                     </div>
                 </div>
                 <div className="stat-card">
-                    <AlertTriangle size={30} color="#e74c3c" />
+                    <AlertTriangle size={30} color="#4A3222" />
                     <div>
                         <p>Alertas de Stock</p>
                         <h3>{stats.alertas_stock?.length || 0}</h3>
@@ -231,13 +231,13 @@ const AdminDashboard = () => {
                             <Tooltip />
                             <Bar
                                 dataKey="total_vendido"
-                                fill="#d35400"
+                                fill="#D98A1C"
                                 isAnimationActive
                                 animationDuration={800}
                                 animationEasing="ease-out"
                             >
                                 {(stats.productos_top || []).map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={index === 0 ? '#e67e22' : '#d35400'} />
+                                    <Cell key={`cell-${index}`} fill={index === 0 ? '#F2B84B' : '#D98A1C'} />
                                 ))}
                             </Bar>
                         </BarChart>

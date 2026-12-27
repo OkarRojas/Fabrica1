@@ -1,46 +1,78 @@
 .productos-hero {
+  position: relative;
   width: 100%;
-  padding: 7rem 1.5rem 2.75rem;
-  background: linear-gradient(180deg, #f3eadf 0%, #faf6f0 100%);
-  border-bottom: 1px solid rgba(217, 119, 6, 0.14);
+  padding: 7.5rem 1.5rem 3.25rem;
+  background-color: #1A1817;
+  border-bottom: 1.5px solid rgba(242, 184, 75, 0.35);
   text-align: center;
+  overflow: hidden;
+}
+
+.productos-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.36;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.productos-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 24, 23, 0.68) 0%,
+    rgba(26, 24, 23, 0.78) 60%,
+    #1A1817 100%
+  );
+  pointer-events: none;
+  z-index: 1;
 }
 
 .productos-hero-inner {
+  position: relative;
+  z-index: 2;
   max-width: 46rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
 }
 
 .productos-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(245, 197, 24, 0.18);
-  border: 1px solid rgba(217, 119, 6, 0.3);
-  color: #92400e;
-  font-size: 0.78rem;
-  font-weight: 700;
+  gap: 0.45rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(242, 184, 75, 0.14);
+  border: 1px solid rgba(242, 184, 75, 0.5);
+  backdrop-filter: blur(8px);
+  color: #F2B84B;
+  font-size: 0.75rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
 .productos-hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.5vw, 3rem);
+  font-size: clamp(2.15rem, 4.6vw, 3.25rem);
   font-weight: 800;
-  color: #23170f;
+  line-height: 1.1;
+  color: #FAF6EE;
   margin: 0;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .productos-hero p {
-  color: #6b5646;
-  font-size: 1.05rem;
+  color: rgba(250, 246, 238, 0.84);
+  font-size: clamp(0.98rem, 1.8vw, 1.08rem);
+  line-height: 1.6;
   margin: 0;
-  max-width: 34rem;
+  max-width: 36rem;
 }

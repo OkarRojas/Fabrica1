@@ -1,0 +1,690 @@
+/* ── Secciones complementarias de Inicio — Paleta Oficial ROZVI ── */
+.inicio-shell {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.inicio-section-header {
+  max-width: 42rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.inicio-eyebrow-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(242, 184, 75, 0.22);
+  border: 1px solid rgba(217, 138, 28, 0.45);
+  color: #4A3222;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.inicio-eyebrow-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  padding: 0.34rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(242, 184, 75, 0.14);
+  border: 1px solid rgba(242, 184, 75, 0.48);
+  color: #F2B84B;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.inicio-title-light {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #1A1817;
+  margin: 0;
+}
+
+.inicio-subtitle-light {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: #4A3222;
+}
+
+/* ══════════════════════════════════════════════════════
+   1. FAVORITOS DEL HORNO (Banda contraste #1A1817)
+   ══════════════════════════════════════════════════════ */
+.fav-section {
+  background: #1A1817;
+  color: #FAF6EE;
+  padding: 5.5rem 1.5rem 6rem;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(242, 184, 75, 0.25);
+  border-bottom: 1px solid rgba(242, 184, 75, 0.25);
+}
+
+.fav-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 75% 20%,
+    rgba(217, 138, 28, 0.14) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+.fav-header-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+}
+
+.fav-header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 36rem;
+}
+
+.fav-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FAF6EE;
+  margin: 0;
+}
+
+.fav-subtitle {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: rgba(250, 246, 238, 0.8);
+}
+
+.fav-catalog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.4rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(242, 184, 75, 0.55);
+  background: rgba(250, 246, 238, 0.06);
+  color: #F2B84B;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.fav-catalog-link:hover {
+  background: linear-gradient(135deg, #F2B84B 0%, #D98A1C 100%);
+  color: #1A1817;
+  transform: translateY(-2px);
+}
+
+.fav-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.fav-card {
+  background: rgba(250, 246, 238, 0.05);
+  border: 1.5px solid rgba(242, 184, 75, 0.32);
+  border-radius: 1.75rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(12px);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.fav-card:hover {
+  transform: translateY(-6px);
+  border-color: #F2B84B;
+  box-shadow: 0 26px 54px -20px rgba(0, 0, 0, 0.6);
+}
+
+.fav-card-media {
+  position: relative;
+  height: 14.5rem;
+  overflow: hidden;
+}
+
+.fav-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fav-card:hover .fav-card-img {
+  transform: scale(1.06);
+}
+
+.fav-card-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(26, 24, 23, 0.82);
+  border: 1px solid rgba(242, 184, 75, 0.55);
+  backdrop-filter: blur(8px);
+  color: #F2B84B;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fav-card-body {
+  padding: 1.4rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.55rem;
+}
+
+.fav-card-vol {
+  display: inline-block;
+  padding: 0.18rem 0.68rem;
+  border-radius: 9999px;
+  background: rgba(242, 184, 75, 0.16);
+  color: #F2B84B;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.fav-card-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #FAF6EE;
+  margin: 0.15rem 0 0;
+  line-height: 1.25;
+}
+
+.fav-card-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: rgba(250, 246, 238, 0.78);
+  flex: 1;
+}
+
+.fav-card-footer {
+  margin-top: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(242, 184, 75, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fav-card-price {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #F2B84B;
+}
+
+.fav-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid #F2B84B;
+  background: linear-gradient(135deg, #F2B84B 0%, #D98A1C 100%);
+  color: #1A1817;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(217, 138, 28, 0.5);
+  transition: all 0.2s ease;
+}
+
+.fav-add-btn:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+  filter: brightness(1.05);
+}
+
+.fav-add-btn.is-added {
+  background: #FAF6EE;
+  border-color: #FAF6EE;
+  color: #1A1817;
+}
+
+.fav-add-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ══════════════════════════════════════════════════════
+   2. EL RITUAL EN TU MESA (Maridajes & Conservación)
+   ══════════════════════════════════════════════════════ */
+.ritual-section {
+  background: #DFD6C7;
+  padding: 5.5rem 1.5rem 3rem;
+}
+
+.ritual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.35rem;
+}
+
+.ritual-card {
+  background: #F4EFE6;
+  border: 1.5px solid rgba(217, 138, 28, 0.28);
+  border-radius: 1.65rem;
+  padding: 1.65rem;
+  box-shadow: 0 18px 38px -18px rgba(26, 24, 23, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.ritual-card:hover {
+  transform: translateY(-4px);
+  border-color: #F2B84B;
+}
+
+.ritual-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ritual-icon-box {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #F2B84B 0%, #D98A1C 100%);
+  color: #1A1817;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px -6px rgba(217, 138, 28, 0.45);
+}
+
+.ritual-moment {
+  padding: 0.24rem 0.72rem;
+  border-radius: 9999px;
+  background: #FAF6EE;
+  border: 1px solid rgba(242, 184, 75, 0.55);
+  color: #D98A1C;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.ritual-card-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #1A1817;
+  margin: 0.15rem 0 0;
+}
+
+.ritual-card-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: #4A3222;
+}
+
+.ritual-tip-banner {
+  margin-top: 1.75rem;
+  padding: 1.75rem 2rem;
+  border-radius: 1.75rem;
+  background: linear-gradient(
+    135deg,
+    rgba(242, 184, 75, 0.2) 0%,
+    rgba(217, 138, 28, 0.12) 100%
+  );
+  border: 1.5px solid rgba(217, 138, 28, 0.45);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.ritual-tip-icon {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 1rem;
+  background: #1A1817;
+  color: #F2B84B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ritual-tip-label {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #D98A1C;
+  margin-bottom: 0.2rem;
+}
+
+.ritual-tip-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1A1817;
+  margin: 0 0 0.4rem;
+}
+
+.ritual-tip-body p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #4A3222;
+}
+
+/* ══════════════════════════════════════════════════════
+   3. GARANTÍAS Y RESEÑAS DE CLIENTES
+   ══════════════════════════════════════════════════════ */
+.voces-section {
+  background: #DFD6C7;
+  padding: 2.5rem 1.5rem 3.5rem;
+}
+
+.trust-strip {
+  background: #1A1817;
+  border: 1.5px solid rgba(242, 184, 75, 0.45);
+  border-radius: 1.75rem;
+  padding: 1.65rem 1.85rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.35rem;
+  box-shadow: 0 22px 48px -20px rgba(26, 24, 23, 0.35);
+  margin-bottom: 4.5rem;
+}
+
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.trust-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.8rem;
+  background: rgba(242, 184, 75, 0.16);
+  border: 1px solid rgba(242, 184, 75, 0.42);
+  color: #F2B84B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trust-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #FAF6EE;
+}
+
+.trust-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(250, 246, 238, 0.76);
+}
+
+.voces-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.35rem;
+}
+
+.voz-card {
+  background: #F4EFE6;
+  border: 1.5px solid rgba(217, 138, 28, 0.28);
+  border-radius: 1.65rem;
+  padding: 1.75rem;
+  box-shadow: 0 18px 38px -18px rgba(26, 24, 23, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.voz-card:hover {
+  transform: translateY(-4px);
+  border-color: #F2B84B;
+}
+
+.voz-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.voz-quote {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: #4A3222;
+  flex: 1;
+}
+
+.voz-author-row {
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(242, 184, 75, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.voz-avatar {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #F2B84B 0%, #D98A1C 100%);
+  color: #1A1817;
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.voz-author-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 8rem;
+}
+
+.voz-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1A1817;
+}
+
+.voz-role {
+  font-size: 0.77rem;
+  color: rgba(74, 50, 34, 0.76);
+}
+
+.voz-fav-tag {
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  background: #FAF6EE;
+  border: 1px solid rgba(242, 184, 75, 0.55);
+  color: #D98A1C;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* ══════════════════════════════════════════════════════
+   4. PREGUNTAS FRECUENTES (Acordeón)
+   ══════════════════════════════════════════════════════ */
+.faq-section {
+  background: #DFD6C7;
+  padding: 3rem 1.5rem 6rem;
+}
+
+.faq-shell {
+  max-width: 54rem;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  background: #F4EFE6;
+  border: 1.5px solid rgba(217, 138, 28, 0.28);
+  border-radius: 1.35rem;
+  overflow: hidden;
+  box-shadow: 0 10px 26px -16px rgba(26, 24, 23, 0.12);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item.is-open {
+  border-color: #D98A1C;
+  box-shadow: 0 16px 34px -18px rgba(26, 24, 23, 0.14);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #1A1817;
+  cursor: pointer;
+}
+
+.faq-chevron {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: #FAF6EE;
+  border: 1px solid rgba(242, 184, 75, 0.5);
+  color: #4A3222;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.28s ease, background-color 0.2s ease;
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+  background: linear-gradient(135deg, #F2B84B 0%, #D98A1C 100%);
+  color: #1A1817;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-panel-inner p {
+  margin: 0;
+  padding: 0 1.4rem 1.3rem;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: #4A3222;
+}
+
+.faq-contact-note {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.35rem;
+  background: rgba(242, 184, 75, 0.16);
+  border: 1px solid rgba(217, 138, 28, 0.4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #4A3222;
+}
+
+.faq-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.2rem;
+  border-radius: 9999px;
+  border: 1px solid #F2B84B;
+  background: linear-gradient(135deg, #F2B84B 0%, #D98A1C 100%);
+  color: #1A1817;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.faq-contact-btn:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .ritual-tip-banner {
+    flex-direction: column;
+    padding: 1.4rem;
+  }
+}

@@ -47,7 +47,7 @@ const Registro = () => {
 
 
     return (
-        <div>
+        <div className="registro-page">
             <h1>Registro de Usuario</h1>
             <form onSubmit={handleSubmit}>
                 <div>

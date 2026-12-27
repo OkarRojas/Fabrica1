@@ -5,7 +5,10 @@ import Layout from "./components/layout/Layout.jsx";
 import ChatBot from "./components/chatbot/chatbot.jsx";
 import Header from "./components/header/header.jsx";
 import Bloques from "./components/bloques/bloques.jsx";
-import Mapa from "./components/mapas/mapa.jsx";
+import FavoritosHorno from "./components/inicio/FavoritosHorno.jsx";
+import RitualMesa from "./components/inicio/RitualMesa.jsx";
+import VocesConfianza from "./components/inicio/VocesConfianza.jsx";
+import PreguntasFrecuentes from "./components/inicio/PreguntasFrecuentes.jsx";
 import Productos from "./components/productos/productos.jsx";
 import Malla from "./components/malla/malla.jsx";
 import ContactForm from "./components/form/contactform.jsx";
@@ -19,6 +22,7 @@ import AdminDashboard from "./components/adminDashboard/adminDashboard.jsx";
 import PagoExitoso from "./components/pagos/pagoExitoso.jsx";
 import PagoFallido from "./components/pagos/pagoFallido.jsx";
 import PagoPendiente from "./components/pagos/pagoPendiente.jsx";
+import SeccionDetalle from "./components/secciones/SeccionDetalle.jsx";
 
 function App() {
   return (
@@ -32,9 +36,42 @@ function App() {
               <>
                 <Header />
                 <Bloques />
-                <Mapa />
+                <FavoritosHorno />
+                <RitualMesa />
+                <VocesConfianza />
+                <PreguntasFrecuentes />
               </>
             }
+          />
+
+          {/* Páginas dedicadas de cada bloque del Bento Grid */}
+          <Route
+            path="/historia"
+            element={<SeccionDetalle seccionKey="historia" />}
+          />
+          <Route
+            path="/recorrido"
+            element={<SeccionDetalle seccionKey="recorrido" />}
+          />
+          <Route
+            path="/tiendas"
+            element={<SeccionDetalle seccionKey="tiendas" />}
+          />
+          <Route
+            path="/distribuidores"
+            element={<SeccionDetalle seccionKey="distribuidores" />}
+          />
+          <Route
+            path="/historia-pan-de-arroz"
+            element={<SeccionDetalle seccionKey="historia-pan-de-arroz" />}
+          />
+          <Route
+            path="/ingredientes"
+            element={<SeccionDetalle seccionKey="ingredientes" />}
+          />
+          <Route
+            path="/historia-ingredientes"
+            element={<SeccionDetalle seccionKey="historia-ingredientes" />}
           />
 
           <Route

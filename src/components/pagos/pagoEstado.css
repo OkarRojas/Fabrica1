@@ -1,36 +1,35 @@
 .payment-status-page {
-  min-height: 70vh;
+  min-height: 78vh;
   display: grid;
   place-items: center;
-  padding: 4rem 1.25rem;
+  padding: 7rem 1.25rem 4rem;
   background:
-    radial-gradient(circle at top, rgba(243, 156, 18, 0.18), transparent 34%),
-    linear-gradient(180deg, #fffaf3 0%, #ffffff 100%);
+    radial-gradient(circle at top, rgba(242, 184, 75, 0.22), transparent 40%),
+    #DFD6C7;
 }
 
 .payment-status-card {
   width: min(100%, 760px);
   border-radius: 2rem;
-  padding: 2.25rem;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(163, 123, 54, 0.14);
-  box-shadow: 0 24px 60px rgba(89, 58, 17, 0.12);
-  backdrop-filter: blur(10px);
+  padding: 2.35rem;
+  background: #F4EFE6;
+  border: 1.5px solid rgba(242, 184, 75, 0.48);
+  box-shadow: 0 24px 60px -16px rgba(26, 24, 23, 0.14);
 }
 
 .payment-status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.5rem 0.9rem;
+  padding: 0.5rem 0.95rem;
   border-radius: 999px;
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 800;
   letter-spacing: 0.02em;
 }
 
 .payment-status-badge::before {
-  content: '';
+  content: "";
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
@@ -38,16 +37,17 @@
 }
 
 .payment-status-card h1 {
+  font-family: var(--font-display);
   margin: 1rem 0 0.75rem;
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.05;
-  color: #2d1f12;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  color: #1A1817;
 }
 
 .payment-status-card p {
   margin: 0;
   max-width: 58ch;
-  color: #5c4a38;
+  color: #4A3222;
   font-size: 1.02rem;
 }
 
@@ -63,40 +63,43 @@
   align-items: center;
   justify-content: center;
   min-height: 3rem;
-  padding: 0.85rem 1.2rem;
+  padding: 0.85rem 1.4rem;
   border-radius: 999px;
   border: 1px solid transparent;
-  font-weight: 700;
+  font-weight: 800;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .payment-status-link:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .payment-status-link.primary {
-  color: #ffffff;
-  background: linear-gradient(135deg, #8b5a18, #d08a2f);
-  box-shadow: 0 14px 28px rgba(208, 138, 47, 0.24);
+  color: #1A1817;
+  border-color: #F2B84B;
+  background: linear-gradient(135deg, #F2B84B 0%, #D98A1C 100%);
+  box-shadow: 0 14px 28px -8px rgba(217, 138, 28, 0.45);
 }
 
 .payment-status-link.secondary {
-  color: #5c4a38;
-  background: #fff3e2;
-  border-color: rgba(163, 123, 54, 0.18);
+  color: #4A3222;
+  background: #FAF6EE;
+  border-color: rgba(242, 184, 75, 0.55);
 }
 
 .payment-status-details {
   display: grid;
   gap: 0.75rem;
   margin-top: 1.5rem;
-  padding: 1rem 1.1rem;
+  padding: 1.1rem 1.25rem;
   border-radius: 1.25rem;
-  background: rgba(255, 243, 226, 0.7);
+  background: #FAF6EE;
+  border: 1px solid rgba(242, 184, 75, 0.38);
+  color: #4A3222;
 }
 
 .payment-status-details strong {
-  color: #2d1f12;
+  color: #1A1817;
 }
 
 .payment-status-success .payment-status-badge {
@@ -110,8 +113,8 @@
 }
 
 .payment-status-pending .payment-status-badge {
-  color: #8a5b00;
-  background: rgba(208, 138, 47, 0.16);
+  color: #4A3222;
+  background: rgba(242, 184, 75, 0.28);
 }
 
 @media (max-width: 640px) {

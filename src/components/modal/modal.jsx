@@ -1,69 +1,121 @@
-import React from "react";
+import React, { useState } from "react";
+import { X, Minus, Plus, ShoppingBag } from "lucide-react";
 import "./modal.css";
 import { useCarrito } from "../context/CarritoContext";
 
+const calcularStockDisponible = (producto) => {
+  if (typeof producto.stock === "number") {
+    return Math.max(0, producto.stock);
+  }
+  const parsed = parseInt(String(producto.volumen ?? ""), 10);
+  if (!Number.isNaN(parsed) && parsed > 0) {
+    return parsed;
+  }
+  return 20;
+};
+
 const Modal = ({ producto, onClose }) => {
-  const [cantidad, setCantidad] = React.useState(1);
+  const [cantidad, setCantidad] = useState(1);
   const { agregarItem } = useCarrito();
 
   if (!producto) return null;
 
-  const stockDisponible = Number(producto.volumen.split(" ")[0] ?? 0);
+  const stockDisponible = calcularStockDisponible(producto);
   const hayStock = stockDisponible > 0;
-
 
   const disminuir = () => setCantidad((prev) => Math.max(1, prev - 1));
 
-  const incrementar = () => {    
+  const incrementar = () => {
     if (!hayStock) return;
     setCantidad((prev) => Math.min(stockDisponible, prev + 1));
-
-    console.log(producto);
   };
 
   const handleAgregar = () => {
-    agregarItem(producto, cantidad);
+    if (!hayStock) return;
+    agregarItem(
+      { ...producto, stock: stockDisponible },
+      Math.min(cantidad, stockDisponible)
+    );
     onClose();
-    const stockDisponible = Number(producto.volumen.split(" ")[0] ?? 0);
-    console.log("Producto agregado al carrito:", producto, "Cantidad:", cantidad);
-    console.log("Stock disponible:", stockDisponible);
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div
+      className="modal-overlay"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Detalle de ${producto.nombre}`}
+    >
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+        <button
+          type="button"
+          className="modal-close"
+          onClick={onClose}
+          aria-label="Cerrar detalle"
+        >
+          <X size={18} strokeWidth={2.4} />
+        </button>
 
-        {/* Botón cerrar */}
-        <button className="modal-close" onClick={onClose}>✕</button>
-
-        {/* Imagen */}
         <div className="modal-img-col">
-          <img src={producto.imagen} alt={producto.nombre} className="modal-img" />
+          <img
+            src={producto.imagen}
+            alt={producto.nombre}
+            className="modal-img"
+          />
         </div>
 
-        {/* Info */}
         <div className="modal-info-col">
+          <div className="modal-badges-row">
+            {producto.categoria && (
+              <span className="modal-categoria">{producto.categoria}</span>
+            )}
+            <span className="modal-volumen">
+              {hayStock ? producto.volumen : "Agotado"}
+            </span>
+          </div>
+
           <h2 className="modal-nombre">{producto.nombre}</h2>
-          <p className="modal-volumen">{producto.volumen}</p>
-          <p className="modal-descripcion">{producto.descripcion}</p>
+          {producto.descripcion && (
+            <p className="modal-descripcion">{producto.descripcion}</p>
+          )}
 
           <div className="valor-cantidad">
-          <p className="modal-precio">{producto.precio}</p>
+            <p className="modal-precio">{producto.precio}</p>
 
-          {/* Selector cantidad */}
-          <div className="modal-acciones">
             <div className="modal-cantidad">
-              <button className="modal-ctrl-btn" onClick={disminuir}>−</button>
+              <button
+                type="button"
+                className="modal-ctrl-btn"
+                onClick={disminuir}
+                disabled={!hayStock || cantidad <= 1}
+                aria-label="Disminuir cantidad"
+              >
+                <Minus size={14} strokeWidth={2.6} />
+              </button>
               <span className="modal-ctrl-valor">{cantidad}</span>
-              <button className="modal-ctrl-btn" onClick={incrementar}>+</button>
+              <button
+                type="button"
+                className="modal-ctrl-btn"
+                onClick={incrementar}
+                disabled={!hayStock || cantidad >= stockDisponible}
+                aria-label="Aumentar cantidad"
+              >
+                <Plus size={14} strokeWidth={2.6} />
+              </button>
             </div>
           </div>
-          </div>
-          <button className="modal-btn-agregar" onClick={handleAgregar}>
-              + Agregar al carrito
-            </button>
-        </div>
 
+          <button
+            type="button"
+            className="modal-btn-agregar"
+            onClick={handleAgregar}
+            disabled={!hayStock}
+          >
+            <ShoppingBag size={18} strokeWidth={2.2} />
+            <span>{hayStock ? "Agregar al carrito" : "Sin stock"}</span>
+          </button>
+        </div>
       </div>
     </div>
   );

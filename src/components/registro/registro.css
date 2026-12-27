@@ -1,0 +1,77 @@
+.registro-page {
+  min-height: 78vh;
+  padding: 7.5rem 1.25rem 4rem;
+  background: #DFD6C7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.registro-page h1 {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #1A1817;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.registro-page form {
+  width: min(100%, 440px);
+  background: #F4EFE6;
+  padding: 2rem;
+  border-radius: 1.75rem;
+  border: 1.5px solid rgba(242, 184, 75, 0.45);
+  box-shadow: 0 20px 44px -16px rgba(26, 24, 23, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.registro-page form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.registro-page label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #4A3222;
+}
+
+.registro-page input {
+  padding: 0.72rem 0.95rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid rgba(242, 184, 75, 0.48);
+  background: #E8E0D2;
+  color: #4A3222;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.registro-page input:focus {
+  border-color: #D98A1C;
+  box-shadow: 0 0 0 3px rgba(242, 184, 75, 0.25);
+}
+
+.registro-page button[type="submit"] {
+  margin-top: 0.45rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid #F2B84B;
+  background: linear-gradient(135deg, #F2B84B 0%, #D98A1C 100%);
+  color: #1A1817;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -6px rgba(217, 138, 28, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.registro-page button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -6px rgba(217, 138, 28, 0.6);
+}

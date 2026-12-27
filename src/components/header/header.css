@@ -4,6 +4,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  line-height: 1.7;
+  background-color: #1A1817;
   background-image: url("../../assets/Fondo5.png");
   background-size: cover;
   background-position: center;
@@ -16,9 +18,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(28, 19, 13, 0.62) 0%,
-    rgba(28, 19, 13, 0.48) 50%,
-    rgba(28, 19, 13, 0.78) 100%
+    rgba(26, 24, 23, 0.72) 0%,
+    rgba(26, 24, 23, 0.58) 50%,
+    rgba(26, 24, 23, 0.88) 100%
   );
   z-index: 1;
 }
@@ -42,10 +44,10 @@
   gap: 0.5rem;
   padding: 0.45rem 1rem;
   border-radius: 9999px;
-  background: rgba(250, 246, 240, 0.16);
-  border: 1px solid rgba(245, 197, 24, 0.45);
+  background: rgba(26, 24, 23, 0.55);
+  border: 1px solid rgba(242, 184, 75, 0.55);
   backdrop-filter: blur(10px);
-  color: #fde68a;
+  color: #F2B84B;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -58,9 +60,9 @@
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.04em;
-  color: #faf6f0;
+  color: #FAF6EE;
   margin: 0;
-  text-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 12px 32px rgba(26, 24, 23, 0.6);
 }
 
 .header-title {
@@ -68,8 +70,8 @@
   font-style: italic;
   font-size: clamp(1.5rem, 3.8vw, 2.5rem);
   margin: 0;
-  color: #fde68a;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  color: #F2B84B;
+  text-shadow: 0 4px 16px rgba(26, 24, 23, 0.45);
 }
 
 .header-subtitle {
@@ -77,7 +79,7 @@
   margin: 0.25rem 0 0.75rem;
   font-size: clamp(1rem, 2vw, 1.15rem);
   line-height: 1.65;
-  color: rgba(250, 246, 240, 0.9);
+  color: rgba(250, 246, 238, 0.9);
 }
 
 .header-cta-group {
@@ -95,15 +97,15 @@
   gap: 0.6rem;
   padding: 0.95rem 2rem;
   border-radius: 9999px;
-  border: none;
-  background: linear-gradient(135deg, #f5c518 0%, #d97706 100%);
-  color: #1c130d;
+  border: 1px solid #F2B84B;
+  background: linear-gradient(135deg, #F2B84B 0%, #D98A1C 100%);
+  color: #1A1817;
   font-size: 1.05rem;
   font-weight: 800;
   cursor: pointer;
   box-shadow:
-    0 18px 36px -10px rgba(245, 197, 24, 0.55),
-    0 4px 12px rgba(0, 0, 0, 0.25);
+    0 18px 36px -10px rgba(217, 138, 28, 0.55),
+    0 4px 12px rgba(26, 24, 23, 0.35);
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
@@ -111,8 +113,8 @@
   transform: translateY(-2px) scale(1.02);
   filter: brightness(1.05);
   box-shadow:
-    0 22px 42px -10px rgba(245, 197, 24, 0.7),
-    0 8px 18px rgba(0, 0, 0, 0.3);
+    0 22px 42px -10px rgba(242, 184, 75, 0.68),
+    0 8px 18px rgba(26, 24, 23, 0.4);
 }
 
 .header-btn-secondary {
@@ -121,10 +123,10 @@
   justify-content: center;
   padding: 0.95rem 1.85rem;
   border-radius: 9999px;
-  border: 1.5px solid rgba(250, 246, 240, 0.55);
-  background: rgba(250, 246, 240, 0.12);
+  border: 1.5px solid rgba(242, 184, 75, 0.55);
+  background: rgba(26, 24, 23, 0.45);
   backdrop-filter: blur(10px);
-  color: #faf6f0;
+  color: #FAF6EE;
   font-size: 1.02rem;
   font-weight: 700;
   cursor: pointer;
@@ -132,8 +134,8 @@
 }
 
 .header-btn-secondary:hover {
-  background: rgba(250, 246, 240, 0.24);
-  border-color: #fde68a;
-  color: #fde68a;
+  background: rgba(242, 184, 75, 0.18);
+  border-color: #F2B84B;
+  color: #F2B84B;
   transform: translateY(-2px);
 }

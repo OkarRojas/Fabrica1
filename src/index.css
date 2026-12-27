@@ -4,29 +4,48 @@
   --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  --color-rozvi-cream: #faf6f0;
-  --color-rozvi-parchment: #f3eadf;
-  --color-rozvi-wheat: #f5c518;
-  --color-rozvi-amber: #d97706;
-  --color-rozvi-terracotta: #b45309;
-  --color-rozvi-espresso: #23170f;
-  --color-rozvi-cocoa: #5c4332;
+  /* Paleta oficial ROZVI */
+  --color-carbon: #1A1817;
+  --color-ambar: #D98A1C;
+  --color-oro: #F2B84B;
+  --color-crema: #FAF6EE;
+  --color-hueso: #DFD6C7;
+  --color-cacao: #4A3222;
 }
 
 :root {
-  --primary-gold: #f5c518;
-  --primary-orange: #d97706;
-  --dark-bg: #1c130d;
-  --warm-bg: #faf6f0;
-  --surface-bg: #ffffff;
-  --text-dark: #23170f;
-  --text-muted: #6b5646;
+  /* Tokens oficiales de la paleta */
+  --carbon-profundo: #1A1817; /* Fondo de contraste oscuro */
+  --ambar-trigo: #D98A1C;     /* Acento principal */
+  --oro-suave: #F2B84B;       /* Destellos, botones, bordes */
+  --blanco-hueso: #DFD6C7;    /* Fondo principal hueso tostado para mayor contraste */
+  --blanco-hueso-suave: #E8E0D2; /* Superficie interna / inputs */
+  --superficie-marfil: #F4EFE6;  /* Superficie mate de tarjetas */
+  --crema-harina: #FAF6EE;    /* Textos claros y tarjetas cálidas */
+  --cacao-tostado: #4A3222;   /* Textos en modo claro */
+
+  /* Derivados translúcidos coherentes con la paleta */
+  --oro-borde: rgba(242, 184, 75, 0.42);
+  --oro-destello: rgba(242, 184, 75, 0.18);
+  --ambar-suave: rgba(217, 138, 28, 0.14);
+  --cacao-suave: rgba(74, 50, 34, 0.78);
+  --carbon-sombra: rgba(26, 24, 23, 0.16);
+
+  /* Alias de compatibilidad */
+  --primary-gold: var(--oro-suave);
+  --primary-orange: var(--ambar-trigo);
+  --dark-bg: var(--carbon-profundo);
+  --warm-bg: var(--blanco-hueso);
+  --surface-bg: #F4EFE6;
+  --text-dark: var(--cacao-tostado);
+  --text-contrast: var(--carbon-profundo);
+  --text-muted: rgba(74, 50, 34, 0.76);
 
   font-family: var(--font-sans);
   line-height: 1.6;
   font-weight: 400;
-  color: var(--text-dark);
-  background-color: var(--warm-bg);
+  color: var(--cacao-tostado);
+  background-color: var(--blanco-hueso);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -47,8 +66,8 @@ body {
   margin: 0;
   width: 100%;
   min-height: 100vh;
-  background-color: var(--warm-bg);
-  color: var(--text-dark);
+  background-color: var(--blanco-hueso);
+  color: var(--cacao-tostado);
   overflow-x: hidden;
 }
 
@@ -73,4 +92,9 @@ a {
 
 button {
   font-family: inherit;
+}
+
+::selection {
+  background-color: var(--oro-suave);
+  color: var(--carbon-profundo);
 }
