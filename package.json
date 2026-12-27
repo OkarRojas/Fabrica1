@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://okarrojas.github.io/fabrica1/",
+  "homepage": "https://okarrojas.github.io/Fabrica1/",
   "scripts": {
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
