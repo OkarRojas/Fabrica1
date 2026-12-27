@@ -18,6 +18,12 @@ Cerebro Inteligente: Incluye un Chatbot integrado para mejorar la experiencia de
 
 Contenerización: Todo corre sobre Docker, así que el "en mi máquina sí funciona" ya no es una excusa.
 
+## Publicar el frontend en GitHub Pages
+
+El frontend se compila y publica automáticamente en GitHub Pages al hacer push a `main` (o manualmente desde GitHub Actions). En el repositorio, configura **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+GitHub Pages solo aloja archivos estáticos; no ejecuta el backend FastAPI. Para que funcionen el catálogo dinámico, las cuentas y los pagos, despliega el backend en un servicio compatible y define `VITE_API_URL` como variable del repositorio en **Settings → Secrets and variables → Actions → Variables**. También puedes definir `VITE_MP_PUBLIC_KEY` allí. No guardes secretos en variables `VITE_*`: sus valores se incorporan al JavaScript público del sitio.
+
 🛠️ Stack Tecnológico
 
 Área
